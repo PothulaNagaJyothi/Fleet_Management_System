@@ -10,7 +10,8 @@ exports.addVehicle = async(req,res)=> {
         }
         const {data,error} =await supabase 
             .from('vehicles')
-            .insert([{name,registration_number,allowed_passengers,rate_per_km,owner_id}]);
+            .insert([{name,registration_number,allowed_passengers,rate_per_km,owner_id}])
+            .select();
 
             if(error) throw error;
 

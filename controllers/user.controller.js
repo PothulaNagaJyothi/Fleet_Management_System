@@ -10,7 +10,8 @@ exports.signup = async(req,res)=> {
 
         const {data,error} =await supabase
             .from('users')
-            .insert([{name,email,password,role}]);
+            .insert([{name,email,password,role}])
+            .select();
 
             if(error){
                 if(error.code ==='23505') 
